@@ -1,80 +1,23 @@
 pipeline {
-
-
-    agent any   // Runs on any available Ubuntu/Linux agent
-
-
+    agent any
     stages {
-
-
         stage('Checkout') {
-
-
             steps {
-
-
-                // Clone your GitHub repository
-
-
-                git branch: 'main', url: 'https://github.com/danduchakri14-source/respository.git'
-
-
+                git branch: 'main',
+                    url: 'https://github.com/danduchakri14-source/repository.git',
+                    credentialsId: 'github-creds'
             }
-
-
         }
-
-
         stage('Run Script') {
-
-
             steps {
-
-
-                // Ensure script is executable
-
-
-                sh 'chmod +x my jenkins .sh'
-
-
-                // Run the script
-
-
-                sh './my jenkins.sh'
-
-
+                script {
+                    if (isUnix()) {
+                        sh 'chmod +x check_ip.sh && ./check_ip.sh'
+                    } else {
+                        bat 'powershell -ExecutionPolicy Bypass -File check_ip.ps1'
+                    }
+                }
             }
-
-
         }
-
-
     }
-
-
-    post {
-
-
-        success {
-
-
-            echo 'Pipeline executed successfully!'
-
-
-        }
-
-
-        failure {
-
-
-            echo 'Pipeline failed!'
-
-
-        }
-
-
-    }
-
-
 }
- 

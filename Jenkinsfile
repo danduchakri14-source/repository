@@ -34,13 +34,13 @@ pipeline {
                 // Ensure script is executable
 
 
-                sh 'chmod +x get-ip.sh'
+                sh 'chmod +x my jenkins .sh'
 
 
                 // Run the script
 
 
-                sh './get-ip.sh'
+                sh './my jenkins.sh'
 
 
             }
